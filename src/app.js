@@ -7,30 +7,25 @@ import pollRoutes from "./modules/poll/poll.routes.js";
 import responseRoutes from "./modules/response/response.routes.js";
 import ApiError from "./common/utils/api-error.js";
 
+import { isOriginAllowed } from "./common/config/cors-origins.js";
+
 const app = express();
+app.set("trust proxy", 1); // trust first proxy (for secure cookies behind reverse proxy)
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 // Settle CORS
-const allowedOrigins = (process.env.APP_URL || "http://localhost:5173")
-  .split(",")
-  .map((url) => url.trim())
-  .filter(Boolean);
+// const allowedOrigins = (process.env.APP_URL || "http://localhost:5173")
+//   .split(",")
+//   .map((url) => url.trim())
+//   .filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
-      // Tools like Postman / curl send no Origin header — allow those.
-      if (!origin) {
-        return callback(null, true);
-      }
-
-      if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-
+      if (isOriginAllowed(origin)) return callback(null, true);
       return callback(new Error(`CORS blocked origin: ${origin}`));
     },
     credentials: true, // allow cookies (accessToken / refreshToken)
@@ -38,9 +33,6 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
-
-//JSON parse Middleware
-app.use(express.json());
 
 // Routes
 app.use("/api/auth", authRoutes);
