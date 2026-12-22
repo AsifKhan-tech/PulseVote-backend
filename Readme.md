@@ -2,6 +2,8 @@
 
 This is the API that Pulse Vote runs on. People sign up, make polls, vote, and watch the results move as votes come in.
 
+![Pulse Vote](../homepage.png)
+
 ## Accounts
 
 Accounts are email and password.
@@ -53,10 +55,10 @@ npm install
 npm run dev
 ```
 
-| Script | What it does |
-| --- | --- |
+| Script        | What it does                                        |
+| ------------- | --------------------------------------------------- |
 | `npm run dev` | Starts the server and restarts it when files change |
-| `npm start` | Starts the server once |
+| `npm start`   | Starts the server once                              |
 
 The server listens on `PORT` (`8000` in the example env, `3000` if that variable is missing). The frontend origin has to be allowed, or the browser will be blocked by CORS.
 
